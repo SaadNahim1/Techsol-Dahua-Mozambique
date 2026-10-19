@@ -243,7 +243,7 @@ export function rehydrateCartItems(stored: StoredCartItem[]): QuoteItem[] {
           specs: {},
           inStock: true,
           stockStatus: 'Em Stock',
-          image: '/images/hero_dahua_security_1791138982019.jpg',
+          image: '/images/techsol_real_shop_maputo.jpg',
           warranty: 'Garantia TECHSOL',
           datasheetAvailable: false,
         },

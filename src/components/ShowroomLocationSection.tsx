@@ -115,26 +115,26 @@ export const ShowroomLocationSection: React.FC = () => {
           {/* Right: Store Details, Provinces & Payment */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
             
-            {/* Official Store & Showroom Image Card */}
-            <div className="relative rounded-3xl overflow-hidden border border-slate-200 bg-slate-900 aspect-16/9 shadow-xs">
+            {/* Official Store & Showroom Image Card (Real Storefront Facade) */}
+            <div className="relative rounded-3xl overflow-hidden border border-slate-200 bg-slate-900 aspect-16/9 shadow-md group">
               <img
-                src="/images/hero_dahua_security_1791138982019.jpg"
-                alt="Showroom e Loja Oficial TECHSOL SU LDA na Avenida Josina Machel 923 em Maputo, Moçambique"
+                src="/images/techsol_real_shop_maputo.jpg"
+                alt="Fachada Real da Loja e Showroom Oficial TECHSOL SU LDA na Avenida Josina Machel 923 em Maputo, Moçambique"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
-              <div className="absolute bottom-3.5 inset-x-4 flex items-end justify-between gap-2">
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent pointer-events-none" />
+              <div className="absolute bottom-3.5 inset-x-4 flex items-end justify-between gap-2 pointer-events-none">
                 <div>
                   <div className="text-[10px] font-bold text-red-400 uppercase tracking-wider">
-                    Loja & Bancada Técnica Oficial
+                    Fachada Oficial da Loja &amp; Showroom
                   </div>
                   <div className="text-sm font-extrabold text-white">
-                    TECHSOL SU LDA · Maputo
+                    TECHSOL SU LDA · Av. Josina Machel 923
                   </div>
                 </div>
-                <span className="text-[11px] font-mono font-bold text-emerald-300 bg-emerald-950/80 border border-emerald-500/30 px-2.5 py-1 rounded-lg">
-                  Stock Pronta Entrega
+                <span className="text-[11px] font-mono font-bold text-emerald-300 bg-emerald-950/90 border border-emerald-500/40 px-2.5 py-1 rounded-lg shadow-xs">
+                  Loja Física Aberta
                 </span>
               </div>
             </div>
