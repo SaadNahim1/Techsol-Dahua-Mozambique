@@ -42,7 +42,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory, onOpenAdminPan
           {/* Brand */}
           <div className="space-y-3">
             <a href="#" onClick={handleLogoClick} className="flex items-center gap-3 select-none">
-              <TechsolLogo className="h-10 w-auto" />
+              <TechsolLogo className="h-10 w-auto shrink-0" />
               <div className="h-7 w-px bg-slate-300" aria-hidden="true" />
               <div className="bg-white rounded-md px-2 py-1 shadow-2xs border border-slate-200">
                 <img
@@ -124,6 +124,11 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory, onOpenAdminPan
               <li>
                 <a href="#kit-builder" className="hover:text-slate-900 transition-colors">
                   Simulador de Kits IP e HDCVI
+                </a>
+              </li>
+              <li>
+                <a href="#avaliacoes-google" className="hover:text-red-600 transition-colors font-medium">
+                  Google Reviews (4.9 ★)
                 </a>
               </li>
               <li>

@@ -17,6 +17,7 @@ import { ProductModal } from './components/ProductModal';
 import { QuoteDrawer } from './components/QuoteDrawer';
 import { AdminPanelModal } from './components/AdminPanelModal';
 import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
+import { GoogleReviewsSection } from './components/GoogleReviewsSection';
 import { StickyCartBar } from './components/StickyCartBar';
 import { Footer } from './components/Footer';
 import { COMPANY_CONFIG } from './config/company';
@@ -128,6 +129,9 @@ export default function App() {
           onAddProductsToQuote={handleAddMultipleToQuote}
           onOpenQuoteForm={handleScrollToQuoteForm}
         />
+
+        {/* Customer Google Reviews Section */}
+        <GoogleReviewsSection />
 
         {/* Partners & Real Customer Testimonials */}
         <TrustAndTestimonialsSection

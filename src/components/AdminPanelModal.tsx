@@ -16,6 +16,10 @@ import {
 import {
   saveCustomProductImage,
   getCustomProductImages,
+  getCustomHeroImage,
+  saveCustomHeroImage,
+  getCustomLogoImage,
+  saveCustomLogoImage,
 } from '../utils/customImages';
 import { getPriceAlerts, PriceAlertSubscription } from '../utils/priceAlerts';
 import {
@@ -37,6 +41,7 @@ import {
   Package,
   Sparkles,
   FileSpreadsheet,
+  Image as ImageIcon,
 } from 'lucide-react';
 
 interface AdminPanelModalProps {
@@ -44,13 +49,19 @@ interface AdminPanelModalProps {
   onClose: () => void;
 }
 
-type AdminTab = 'catalog' | 'add' | 'import' | 'security';
+type AdminTab = 'catalog' | 'add' | 'import' | 'security' | 'branding';
 
 export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({ isOpen, onClose }) => {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState('');
   const [activeTab, setActiveTab] = useState<AdminTab>('catalog');
+
+  // Hero & Logo custom state
+  const [adminHeroImage, setAdminHeroImage] = useState<string>(getCustomHeroImage());
+  const [adminLogoImage, setAdminLogoImage] = useState<string | null>(getCustomLogoImage());
+  const heroFileInputRef = useRef<HTMLInputElement | null>(null);
+  const logoFileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Catalog state
   const [products, setProducts] = useState<Product[]>([]);
@@ -503,6 +514,19 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({ isOpen, onClos
                   <Bell className="w-3.5 h-3.5" />
                   <span>Alertas ({priceAlerts.length}) & PIN</span>
                 </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('branding')}
+                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    activeTab === 'branding'
+                      ? 'bg-red-600 text-white shadow-xs'
+                      : 'text-slate-700 hover:bg-slate-200/70'
+                  }`}
+                >
+                  <ImageIcon className="w-3.5 h-3.5" />
+                  <span>Hero & Logotipo</span>
+                </button>
               </div>
 
               {toastMessage && (
@@ -580,7 +604,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({ isOpen, onClos
                                 <img
                                   src={displayImg}
                                   alt={product.name}
-                                  className="w-12 h-12 rounded-lg object-cover bg-slate-100 border border-slate-200 shrink-0"
+                                  className="w-12 h-12 rounded-lg object-contain p-0.5 bg-slate-100 border border-slate-200 shrink-0"
                                   onError={(e) => {
                                     e.currentTarget.src = '/images/cam_hfw1439.jpg';
                                   }}
@@ -1289,6 +1313,154 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({ isOpen, onClos
                         Atualizar PIN de Segurança
                       </button>
                     </form>
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 5: HERO & LOGOTIPO BRANDING */}
+              {activeTab === 'branding' && (
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                      <ImageIcon className="w-4 h-4 text-red-600" />
+                      <span>Gestão Visual da Hero e Logotipo da Loja</span>
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-1">
+                      Personalize ou substitua as imagens oficiais da loja (ficheiros .webp, .png, .jpg ou .svg) sem qualquer distorção visual.
+                    </p>
+                  </div>
+
+                  {/* 1. Logotipo Principal */}
+                  <div className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                          Logotipo TECHSOL + Dahua Partner
+                        </h4>
+                        <p className="text-[11px] text-slate-500">
+                          {adminLogoImage ? 'Logotipo personalizado ativo' : 'A utilizar o desenho vectorial oficial nítido'}
+                        </p>
+                      </div>
+                      {adminLogoImage && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            localStorage.removeItem('techsol_custom_logo_image_v1');
+                            window.dispatchEvent(new Event('techsol_images_updated'));
+                            setAdminLogoImage(null);
+                            showToast('Logotipo restaurado para a versão vectorial oficial!');
+                          }}
+                          className="px-2.5 py-1 text-[11px] font-bold text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                        >
+                          Restaurar Padrão
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Logo Preview */}
+                    <div className="p-4 rounded-xl bg-slate-950 flex items-center justify-center min-h-[90px] border border-slate-800">
+                      <img
+                        src={adminLogoImage || '/logo-dark.svg'}
+                        alt="Logotipo TECHSOL Dahua"
+                        className="max-h-16 w-auto object-contain"
+                      />
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="file"
+                        ref={logoFileInputRef}
+                        accept="image/png,image/webp,image/jpeg,image/svg+xml"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          const reader = new FileReader();
+                          reader.onload = () => {
+                            if (typeof reader.result === 'string') {
+                              saveCustomLogoImage(reader.result);
+                              setAdminLogoImage(reader.result);
+                              showToast('Novo logotipo aplicado com sucesso!');
+                            }
+                          };
+                          reader.readAsDataURL(file);
+                          e.target.value = '';
+                        }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => logoFileInputRef.current?.click()}
+                        className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-red-600 text-white text-xs font-bold transition-colors cursor-pointer"
+                      >
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>Carregar Ficheiro de Logotipo (.webp / .png / .svg)</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* 2. Imagem de Hero */}
+                  <div className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                          Imagem Principal do Hero (Central de Operações Dahua)
+                        </h4>
+                        <p className="text-[11px] text-slate-500">
+                          Exibida no topo da loja com enquadramento proporcional 16:9 sem distorção.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          saveCustomHeroImage('/images/hero_dahua_security_1791138982019.jpg');
+                          setAdminHeroImage('/images/hero_dahua_security_1791138982019.jpg');
+                          showToast('Imagem de Hero restaurada para a fotografia oficial!');
+                        }}
+                        className="px-2.5 py-1 text-[11px] font-bold text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                      >
+                        Restaurar Imagem Oficial
+                      </button>
+                    </div>
+
+                    {/* Hero Preview */}
+                    <div className="relative rounded-xl overflow-hidden border border-slate-300 aspect-[16/9] max-h-52 bg-slate-950">
+                      <img
+                        src={adminHeroImage}
+                        alt="Hero Preview"
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="file"
+                        ref={heroFileInputRef}
+                        accept="image/jpeg,image/webp,image/png"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          const reader = new FileReader();
+                          reader.onload = () => {
+                            if (typeof reader.result === 'string') {
+                              saveCustomHeroImage(reader.result);
+                              setAdminHeroImage(reader.result);
+                              showToast('Nova imagem de Hero aplicada em toda a loja!');
+                            }
+                          };
+                          reader.readAsDataURL(file);
+                          e.target.value = '';
+                        }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => heroFileInputRef.current?.click()}
+                        className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors cursor-pointer"
+                      >
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>Carregar Nova Fotografia de Hero (.jpg / .webp / .png)</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               )}

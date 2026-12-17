@@ -117,7 +117,7 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                         const target = e.currentTarget;
                         target.style.display = 'none';
                       }}
-                      className="w-14 h-14 object-cover rounded-xl bg-white border border-slate-200 shrink-0"
+                      className="w-14 h-14 object-contain p-1 rounded-xl bg-white border border-slate-200 shrink-0"
                     />
 
                     <div className="flex-1 min-w-0">

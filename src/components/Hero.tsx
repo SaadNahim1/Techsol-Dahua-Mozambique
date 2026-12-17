@@ -62,10 +62,10 @@ export const Hero: React.FC<HeroProps> = ({
               className="w-full max-w-[860px] flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8 md:gap-10 group"
             >
               {/* Primary TECHSOL Brand Emblem */}
-              <div className="flex items-center justify-center">
+              <div className="flex items-center justify-center shrink-0">
                 <TechsolLogo
                   variant="dark"
-                  className="w-full max-w-[280px] sm:max-w-[340px] md:max-w-[390px] h-auto drop-shadow-[0_12px_45px_rgba(0,0,0,0.7)]"
+                  className="w-[280px] sm:w-[340px] md:w-[390px] h-auto drop-shadow-[0_12px_45px_rgba(0,0,0,0.7)] shrink-0"
                 />
               </div>
 

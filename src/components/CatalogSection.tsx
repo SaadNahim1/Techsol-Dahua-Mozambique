@@ -15,8 +15,11 @@ import {
   Tag,
   ChevronDown,
   ChevronUp,
-  Grid
+  Grid,
+  FileText,
+  Download
 } from 'lucide-react';
+import { isDahuaProduct, openPrintableDatasheet, getDahuaOfficialUrl } from '../utils/dahuaOfficial';
 
 interface CatalogSectionProps {
   selectedCategory: ProductCategory;
@@ -376,10 +379,11 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                           src={itemImage}
                           alt={`${product.name} - ${product.brand} (${product.model})`}
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover object-center rounded-lg transition-transform duration-200 group-hover:scale-105"
+                          className="w-full h-full object-contain object-center rounded-lg transition-transform duration-200 group-hover:scale-105"
+                          loading="lazy"
                           onError={(e) => {
                             const target = e.currentTarget;
-                            if (target.src !== '/images/cam_hfw1439.jpg') {
+                            if (!target.src.endsWith('/images/cam_hfw1439.jpg')) {
                               target.src = '/images/cam_hfw1439.jpg';
                             }
                           }}
@@ -396,6 +400,22 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                           <span>{product.inStock ? 'Disponível' : 'Sob Encomenda'}</span>
                         </div>
+
+                        {/* Quick Datasheet Action on Image */}
+                        {isDahuaProduct(product) && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openPrintableDatasheet(product);
+                            }}
+                            title="Baixar Datasheet Oficial Dahua"
+                            className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-red-600/90 hover:bg-red-700 text-white text-[9px] font-bold shadow-xs flex items-center gap-1 opacity-90 group-hover:opacity-100 transition-opacity cursor-pointer"
+                          >
+                            <FileText className="w-2.5 h-2.5" />
+                            <span>Datasheet</span>
+                          </button>
+                        )}
                       </div>
 
                       {/* Model & Name */}

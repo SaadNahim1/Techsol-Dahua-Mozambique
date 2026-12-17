@@ -29,6 +29,8 @@ export interface Product {
   popular?: boolean;
   warranty: string;
   datasheetAvailable: boolean;
+  datasheetUrl?: string;
+  dahuaOfficialUrl?: string;
 }
 
 export interface QuoteItem {

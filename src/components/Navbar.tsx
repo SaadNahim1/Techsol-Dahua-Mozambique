@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md shadow-xs">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand Logo (Far Top-Left, TECHSOL enlarged ~15-20% for optimal legibility) */}
+        {/* Brand Logo (Far Top-Left, TECHSOL + Dahua Official Partner) */}
         <div className="flex items-center shrink-0">
           <a
             href="#"
@@ -66,19 +66,19 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label="TECHSOL SU LDA - Início"
           >
             {/* Primary TECHSOL Brand */}
-            <div className="flex items-center">
-              <TechsolLogo className="h-9 sm:h-10.5 md:h-11 w-auto" />
+            <div className="flex items-center shrink-0">
+              <TechsolLogo className="h-10 sm:h-11 md:h-12 w-auto shrink-0" />
             </div>
 
             {/* Symmetrical Vertical Divider */}
-            <div className="h-6 sm:h-7 w-px bg-slate-200 shrink-0 mx-0.5" aria-hidden="true" />
+            <div className="h-6 sm:h-7 w-px bg-slate-200 shrink-0 mx-1" aria-hidden="true" />
 
-            {/* Dahua Official Partner Brand (Matched scale and vertically centered) */}
-            <div className="flex items-center">
+            {/* Dahua Official Partner Brand */}
+            <div className="flex items-center shrink-0">
               <img
                 src="/images/dahua-seeklogo.png"
                 alt="Dahua Technology"
-                className="h-5.5 sm:h-6.5 md:h-7 w-auto object-contain shrink-0"
+                className="h-6 sm:h-7 md:h-7.5 w-auto object-contain shrink-0"
               />
             </div>
           </a>
